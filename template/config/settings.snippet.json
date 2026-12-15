@@ -1,0 +1,31 @@
+{
+  "_README": "MERGE into ~/.claude/settings.json (union the arrays, never replace the file). Delete this key. Replace {{ABS_HOME_DIR}} with the absolute user home path using forward slashes.",
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(pwd)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git branch:*)",
+      "WebSearch", "WebFetch"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.claude.json)",
+      "Bash(printenv:*)",
+      "Bash(env:*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{ABS_HOME_DIR}}/.claude/hooks/route-reminder.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
